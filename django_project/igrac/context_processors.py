@@ -1,6 +1,8 @@
 from django.conf import settings
 
+from igrac.models.projection_default import DatasetDefaultProjection, MapDefaultProjection
 from igrac.models.site_preference import SitePreference
+
 from .utilities import get_default_filter_by_group
 
 
@@ -19,3 +21,19 @@ def extra_context(request):
     )
 
     return defaults
+
+
+def default_projection(request):
+    """Default projection per resource, grouped by CRS."""
+    projections = {}
+
+    def _group(crs):
+        return projections.setdefault(crs, {"Maps": [], "Datasets": []})
+
+    for map_id, crs in MapDefaultProjection.objects.values_list("map_id", "projection"):
+        _group(crs)["Maps"].append(map_id)
+
+    for dataset_id, crs in DatasetDefaultProjection.objects.values_list("dataset_id", "projection"):
+        _group(crs)["Datasets"].append(dataset_id)
+
+    return dict(DEFAULT_PROJECTION=projections)

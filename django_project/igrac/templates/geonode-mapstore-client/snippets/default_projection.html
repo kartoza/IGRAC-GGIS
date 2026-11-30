@@ -1,0 +1,8 @@
+{{ DEFAULT_PROJECTION|json_script:"igrac-default-projection" }}
+<script>
+  // Format: { "<CRS>": { "Maps": [<pk>, ...], "Datasets": [<pk>, ...] } }
+  window.__GEONODE_CONFIG__ = window.__GEONODE_CONFIG__ || {};
+  window.__GEONODE_CONFIG__.defaultProjection = JSON.parse(
+    document.getElementById('igrac-default-projection').textContent
+  );
+</script>
