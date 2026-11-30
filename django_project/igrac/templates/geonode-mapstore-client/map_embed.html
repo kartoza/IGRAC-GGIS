@@ -29,6 +29,7 @@
         <div class="gn-page-wrapper {% if request.user_agent.is_mobile %}gn-mobile{% else %}gn-desktop{% endif %}">
             {% block gn_config %}
                 {% include './_geonode_config.html' with plugins_config_key='map_viewer' is_embed='false' %}
+                {% include './snippets/default_projection.html' %}
             {% endblock %}
             <div class="gn-embed gn-theme">
                 {% block header %}

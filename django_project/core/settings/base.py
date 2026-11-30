@@ -53,6 +53,7 @@ TEMPLATES = [
             'context_processors': CONTEXT_PROCESSORS + [
                 # IGRAC context processor
                 'igrac.context_processors.extra_context',
+                'igrac.context_processors.default_projection',
 
                 # WAGTAIL
                 'wagtail.contrib.settings.context_processors.settings',
